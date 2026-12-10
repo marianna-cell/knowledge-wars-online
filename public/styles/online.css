@@ -8,6 +8,8 @@
 .online-card input, .online-card select { width: 100%; border: 1px solid var(--line-strong); border-radius: .5rem; padding: .64rem; color: var(--txt); background: var(--bg); font: inherit; }
 .online-card label { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .88rem; }
 .online-server { margin-top: .8rem; }
+.online-server summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
+.online-server label { margin-top: .65rem; }
 .online-server p { margin: .38rem 0 0; }
 .online-form button { margin-top: .75rem; }
 .online-feedback { color: var(--muted); min-height: 1.35rem; margin-top: .75rem; }
