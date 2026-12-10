@@ -4,7 +4,7 @@
  */
 import { el, initials, toast, confetti } from './ui.js';
 import * as store from './store.js';
-import { loadSubject, cellKey as makeCellKey, QUESTIONS_PER_TOPIC } from './data.js';
+import { loadSubject, cellKey as makeCellKey, PASS_RATIO, QUESTIONS_PER_TOPIC } from './data.js';
 import { getItem, setItem, removeItem } from './storage.js';
 import * as duels from './duels.js';
 
@@ -229,71 +229,75 @@ export function LoginView({ onDone }) {
 
 /* ---------------- Карта знаний ---------------- */
 export function MapView({ go }) {
-  const wrap = el('div', { class: 'fade-up' });
+  const wrap = el('div', { class: 'campaign fade-up' });
   const grid = el('div', { class: 'map-grid' });
   const subject = store.getSubject();
 
   loadSubject(subject).then((topics) => {
     const captured = store.capturedCount();
     const user = store.getState().user;
+    const recommended = topics.find((topic, i) => {
+      const row = Math.floor(i / 5);
+      const col = i % 5;
+      const key = makeCellKey(row, col);
+      return !store.isCaptured(topic.id) && !store.isEnemyCell(key)
+        && (store.isStartCell(key) || hasCapturedNeighbour(row, col, topics));
+    });
+    const goals = [
+      { title: 'Первый захват', total: 1 },
+      { title: 'Закрепись на карте', total: 5 },
+      { title: 'Освой территорию', total: 12 },
+      { title: 'Завоюй всю карту', total: topics.length },
+    ];
+    const goal = goals.find((item) => captured < item.total);
+    const rank = captured >= topics.length ? 'Мастер карты'
+      : captured >= 12 ? 'Стратег' : captured >= 5 ? 'Разведчик' : captured > 0 ? 'Проводник' : 'Новичок';
 
     wrap.append(
-      el('div', { class: 'page-head' },
-        el('div', { class: 'page-head-row' },
-          el('div', {},
-            el('h2', {}, 'Карта знаний'),
-            el('p', {}, `${subjectLabel(subject)} · ${topics.length} тем · 10 вопросов в каждой`),
-          ),
-          el('div', { class: 'page-head-actions' },
-            el('button', {
-              class: 'btn btn-primary',
-              onclick: () => {
-                // Ведём к ближайшей доступной теме
-                const next = topics.find((t) => {
-                  const idx = topics.indexOf(t);
-                  const k = makeCellKey(Math.floor(idx / 5), idx % 5);
-                  const pr = store.getProgress(t.id);
-                  const en = store.isEnemyCell(k);
-                  return !pr.captured && !en && (store.isStartCell(k) || hasCapturedNeighbour(Math.floor(idx / 5), idx % 5, topics));
-                });
-                if (next) go({ view: 'topic', topicId: next.id });
-                else toast('Все доступные клетки захвачены! 🎉');
-              },
-            }, '▶ Продолжить'),
-            el('button', {
-              class: 'btn btn-ghost',
-              title: 'Онлайн-игра с другом',
-              onclick: () => go({ view: 'online' }),
-            }, 'Играть с другом'),
-          ),
+      el('section', { class: 'campaign-header', 'aria-labelledby': 'campaign-title' },
+        el('div', {},
+          el('a', { class: 'campaign-home', href: '/landing.html' }, '← Главный экран'),
+          el('h1', { id: 'campaign-title' }, 'Карта знаний'),
+          el('p', {}, `${subjectLabel(subject)} · ${topics.length} клеток · ${rank}`),
+        ),
+        el('button', {
+          class: 'btn btn-ghost',
+          type: 'button',
+          onclick: () => go({ view: 'online' }),
+        }, 'Дуэль с другом'),
+      ),
+      el('section', { class: 'mission', 'aria-labelledby': 'mission-title' },
+        el('div', {},
+          el('p', { class: 'mission-label' }, 'Цель похода'),
+          el('h2', { id: 'mission-title' }, goal?.title ?? 'Карта завоёвана'),
+          el('p', {}, !goal ? 'Выбери другой предмет или сыграй с другом.'
+            : !captured ? 'Прочитай первый урок и дай 8 верных ответов из 10.'
+              : recommended ? `Следующая клетка · ${recommended.title}` : 'Выбери на карте клетку соперника и отбей её в дуэли.'),
+        ),
+        el('div', { class: 'mission-controls' },
+          goal ? el('label', { class: 'mission-progress' },
+            el('span', {}, `Захвачено ${captured} из ${goal.total}`),
+            el('progress', { max: goal.total, value: captured }),
+          ) : null,
+          recommended ? el('button', { type: 'button', class: 'btn btn-primary',
+            onclick: () => go({ view: 'topic', topicId: recommended.id }),
+          }, !captured ? 'Начать первую миссию' : 'К следующей клетке') : null,
         ),
       ),
       el('div', { class: 'stats-row' },
         stat('Захвачено', `${captured}/${topics.length}`),
         stat('Очки', user.points),
-        stat('Streak', user.streak + ' дн.'),
+        stat('Серия', user.streak + ' дн.'),
         stat('Точность', bestAvg(topics) + '%'),
       ),
-      grid,
+      el('div', { class: 'campaign-board' }, grid),
       el('div', { class: 'map-legend' },
         el('span', {}, el('i', { class: 'start' }), 'Старт'),
         el('span', {}, el('i', { class: 'mine' }), 'Твоя клетка'),
         el('span', {}, el('i', { class: 'enemy' }), 'Занято соперником'),
         el('span', {}, el('i', { class: 'locked' }), 'Закрыто'),
       ),
-      el('p', { class: 'muted small', style: 'text-align:center;margin-top:1rem' },
-        'Нажми на доступную клетку → прочитай урок → ответь на 10 вопросов. 8 из 10 захватывают клетку.',
-      ),
     );
-
-    // Клетка, которую логично проходить следующей (подсвечиваем).
-    const recommended = topics.find((t, i) => {
-      const r = Math.floor(i / 5);
-      const c = i % 5;
-      const k = makeCellKey(r, c);
-      const pr = store.getProgress(t.id);
-      return !pr.captured && !store.isEnemyCell(k) && (store.isStartCell(k) || hasCapturedNeighbour(r, c, topics));
-    });
 
     topics.forEach((topic, i) => {
       const row = Math.floor(i / 5);
@@ -745,7 +749,7 @@ export function QuizView({ go, topicId }) {
     const total = topic.questions.length;
     const correct = correctCount();
     const result = store.submitAttempt(topic.id, correct, total);
-    const win = result.captured;
+    const win = result.pct >= PASS_RATIO * 100;
     title.textContent = topic.title;
     progressBar.replaceChildren(
       ...topic.questions.map((_, i) =>
@@ -763,14 +767,15 @@ export function QuizView({ go, topicId }) {
     panel.replaceChildren(
       el('div', { class: `result ${win ? 'win' : 'lose'}` },
         el('div', { class: 'score' }, `${correct}/${total}`),
-        el('div', { class: 'verdict' }, win ? 'Клетка твоя! 🎉' : 'Почти получилось'),
+        el('div', { class: 'verdict' }, result.justCaptured ? 'Клетка захвачена!' : win ? 'Миссия выполнена'
+          : result.captured ? 'Клетка остаётся твоей' : 'До захвата ещё один шаг'),
         el('p', { class: 'hint' },
           win
             ? `Точность ${result.pct}% · +${result.gained} очков`
             : `Нужно 80% (8 из ${total}). Твой лучший результат: ${store.getProgress(topic.id).best}%`,
         ),
         el('div', { class: 'actions' },
-          el('button', { class: 'btn btn-primary', onclick: () => go({ view: 'map' }) }, 'К карте'),
+          el('button', { class: 'btn btn-primary', onclick: () => go({ view: 'map' }) }, result.justCaptured ? 'Дальше по карте' : 'К карте'),
           !win ? el('button', { class: 'btn', onclick: () => go({ view: 'quiz', topicId: topic.id }) }, 'Ещё раз') : null,
           el('button', { class: 'btn btn-ghost', onclick: () => go({ view: 'topic', topicId: topic.id }) }, 'Повторить урок'),
         ),
