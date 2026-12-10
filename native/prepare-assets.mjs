@@ -14,7 +14,7 @@ if (target === source || target.startsWith(source + sep)) {
   throw new Error('Choose a staging folder outside public/.');
 }
 await mkdir(target, { recursive: true });
-for (const name of ['data', 'icons', 'scripts', 'styles', 'icon.svg', 'index.html', 'landing.html']) {
+for (const name of ['art', 'data', 'icons', 'scripts', 'styles', 'icon.svg', 'index.html', 'landing.html']) {
   await cp(resolve(source, name), resolve(target, name), { recursive: true });
 }
 for (const page of ['index.html', 'landing.html']) {
