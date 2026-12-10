@@ -7,10 +7,14 @@ import math from '../public/data/banks/math.js';
 import { parseBank } from '../public/data/banks/format.js';
 
 test('two clients play the same quiz and receive the same result', async (t) => {
-  const server = appServer().listen(0, '127.0.0.1');
-  t.after(() => server.close());
-  await once(server, 'listening');
-  const origin = 'http://127.0.0.1:' + server.address().port;
+  let origin = process.env.KW_TEST_ORIGIN;
+  if (!origin) {
+    const server = appServer().listen(0, '127.0.0.1');
+    t.after(() => server.close());
+    await once(server, 'listening');
+    origin = 'http://127.0.0.1:' + server.address().port;
+  }
+  origin = new URL(origin).origin;
 
   async function send(path, options = {}) {
     const headers = {};
@@ -24,6 +28,16 @@ test('two clients play the same quiz and receive the same result', async (t) => 
 
   const landing = await fetch(origin + '/');
   assert.match(await landing.text(), /Захвати карту/);
+  const preflight = await fetch(origin + '/api/rooms', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://knowledge-wars.example',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization,content-type',
+    },
+  });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), '*');
   const first = await send('', { body: { name: 'Игрок 1', subject: 'math' } });
   assert.equal(first.status, 201);
   const host = first.data.token;
