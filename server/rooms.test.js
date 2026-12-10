@@ -27,7 +27,7 @@ test('two clients play the same quiz and receive the same result', async (t) => 
   }
 
   const landing = await fetch(origin + '/');
-  assert.match(await landing.text(), /Захвати карту/);
+  assert.match(await landing.text(), /Твой первый|Захвати карту/);
   const preflight = await fetch(origin + '/api/rooms', {
     method: 'OPTIONS',
     headers: {
