@@ -1,8 +1,6 @@
 # Knowledge Wars Online
 
-[Скачать для Windows (.exe)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.0-beta.1/Knowledge-Wars-Windows-v2.0.0.exe) · [Скачать для Android (.apk)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.0-beta.1/Knowledge-Wars-Android-v2.0.0.apk)
-
-Это предварительная версия. Для дуэлей через интернет нужен развёрнутый сервер.
+[Скачать для Windows (.exe)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.1/Knowledge-Wars-Windows-v2.0.1.exe) · [Скачать для Android (.apk)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.1/Knowledge-Wars-Android-v2.0.1.apk) · [Играть в браузере](https://knowledge-wars-online.exclusive-lunaria.workers.dev)
 
 Учебная игра с картой знаний и дуэлями по приглашению. В игре шесть предметов,
 150 тем, теория и 1500 вопросов. Можно играть без регистрации.
@@ -10,9 +8,9 @@
 ## Скачать
 
 Сборки Windows и Android находятся в [релизах GitHub](https://github.com/marianna-cell/knowledge-wars-online/releases).
-Одиночная карта и игра на одном устройстве работают офлайн. Для онлайн-дуэли
-настольному или мобильному приложению нужен HTTPS-адрес развёрнутого сервера.
-При входе по полной ссылке приложение подставляет адрес сервера автоматически.
+Одиночная карта и игра на одном устройстве работают офлайн. Начиная с версии 2.0.1,
+Windows и Android автоматически подключаются к публичному серверу Cloudflare.
+Для игры с другом достаточно ссылки или кода комнаты.
 
 ## Играть с другом
 
@@ -47,7 +45,14 @@ npm run deploy
 
 Открой выданный HTTPS-адрес на обоих устройствах. В Chrome/Edge игру можно установить
 как PWA, а в Safari добавить через «Поделиться» → «На экран Домой». Готовые Windows
-и Android приложения принимают тот же адрес в поле «Сервер онлайн-игры».
+и Android приложения принимают адрес другого развёртывания в настройках сервера.
+Для включения своего сервера по умолчанию в новой нативной сборке
+передай его адрес при подготовке ресурсов:
+
+```sh
+node native/prepare-assets.mjs dist/native-web https://your-worker.workers.dev
+```
+
 При развёртывании комнаты хранятся до 24 часов. Сервер получает никнеймы и
 ответы участников, а личный учебный прогресс хранится на устройстве.
 
