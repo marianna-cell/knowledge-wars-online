@@ -1,9 +1,13 @@
 # Knowledge Wars Online
 
-[Скачать для Windows (.exe)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.1/Knowledge-Wars-Windows-v2.0.1.exe) · [Скачать для Android (.apk)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.1/Knowledge-Wars-Android-v2.0.1.apk) · [Играть в браузере](https://knowledge-wars-online.exclusive-lunaria.workers.dev)
+[Скачать для Windows (.exe)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.1.0/Knowledge-Wars-Windows-v2.1.0.exe) · [Скачать для Android (.apk)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.1.0/Knowledge-Wars-Android-v2.1.0.apk) · [Играть в браузере](https://knowledge-wars-online.exclusive-lunaria.workers.dev)
 
 Учебная игра с картой знаний и дуэлями по приглашению. В игре шесть предметов,
 150 тем, теория и 1500 вопросов. Можно играть без регистрации.
+
+В версии 2.1.0 на стартовом экране можно выбрать предмет, начать поход,
+сыграть с другом или попробовать задание. На карте видны ближайшая миссия,
+ранг и прогресс захвата клеток.
 
 ## Скачать
 
