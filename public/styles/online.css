@@ -1,0 +1,21 @@
+.online-view { max-width: 720px; margin-inline: auto; }
+.online-view h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); line-height: 1.12; margin: 1rem 0 .5rem; }
+.online-view h2 { font-size: clamp(1.1rem, 3vw, 1.38rem); margin: 0 0 .65rem; overflow-wrap: anywhere; }
+.online-view .page-head p, .online-card p { margin: 0 0 .9rem; }
+.online-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: clamp(1rem, 4vw, 1.7rem); }
+.online-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.15rem 0; }
+.online-form { padding: .9rem; border: 1px solid var(--line); border-radius: .65rem; }
+.online-card input, .online-card select { width: 100%; border: 1px solid var(--line-strong); border-radius: .5rem; padding: .64rem; color: var(--txt); background: var(--bg); font: inherit; }
+.online-card label { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .88rem; }
+.online-server { margin-top: .8rem; }
+.online-server p { margin: .38rem 0 0; }
+.online-form button { margin-top: .75rem; }
+.online-feedback { color: var(--muted); min-height: 1.35rem; margin-top: .75rem; }
+.online-code { display: block; color: var(--cyan); font: 750 clamp(1.55rem, 7vw, 3rem) / 1.4 ui-monospace, monospace; letter-spacing: .12em; }
+.online-share, .online-question-actions, .online-score { display: flex; flex-wrap: wrap; gap: .55rem; margin: .8rem 0; }
+.online-share input { flex: 1 1 14rem; min-width: 0; }
+.online-question-actions { justify-content: space-between; margin-bottom: 0; }
+.online-card .option[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan-soft); }
+.online-score > div { flex: 1; min-width: 8rem; display: grid; gap: .2rem; border: 1px solid var(--line); border-radius: .55rem; padding: .65rem; overflow-wrap: anywhere; }
+.online-score strong { font-size: 1.5rem; color: var(--cyan); }
+@media (max-width: 480px) { .online-choices { grid-template-columns: 1fr; } }

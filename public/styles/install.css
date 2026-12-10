@@ -1,0 +1,34 @@
+.app-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem 5.5rem;
+}
+
+.guest-entry { width: 100%; margin-top: 0.75rem; }
+.site-footer [data-install] { margin-top: 0.75rem; }
+[data-install][hidden] { display: none; }
+
+.install-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(32rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid #22d3ee;
+  border-radius: 1rem;
+  color: #eef4fa;
+  background: #101929;
+  box-shadow: 0 1rem 3rem #0008;
+}
+
+.install-dialog::backdrop { background: #05070fbf; }
+.install-dialog h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.install-dialog ul { padding-inline-start: 1.25rem; line-height: 1.5; }
+.install-dialog li + li { margin-top: 0.5rem; }
+.install-dialog form { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+
+@media (display-mode: standalone) {
+  .app-footer, [data-install] { display: none; }
+}
