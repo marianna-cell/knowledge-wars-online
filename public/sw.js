@@ -1,6 +1,6 @@
 // Increase the version whenever a file in the release changes.
 const CACHE_PREFIX = 'kw-app-';
-const CACHE = CACHE_PREFIX + 'v3';
+const CACHE = CACHE_PREFIX + 'v4';
 const APP_PAGES = new Map([
   ['/', '/landing.html'],
   ['/index', '/index.html'],
@@ -10,7 +10,8 @@ const APP_PAGES = new Map([
 ]);
 const SUBJECTS = ['math', 'russian', 'physics', 'english', 'ege_math', 'python'];
 const ASSETS = [
-  '/styles/landing.css', '/styles/style.css', '/styles/install.css', '/styles/online.css',
+  '/styles/landing.css', '/styles/style.css', '/styles/install.css', '/styles/online.css', '/styles/campaign.css',
+  '/art/expedition.png',
   '/icon.svg', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png',
   '/scripts/main.js', '/scripts/views.js', '/scripts/ui.js', '/scripts/install.js',
