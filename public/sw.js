@@ -1,6 +1,6 @@
 // Increase the version whenever a file in the release changes.
 const CACHE_PREFIX = 'kw-app-';
-const CACHE = CACHE_PREFIX + 'v2';
+const CACHE = CACHE_PREFIX + 'v3';
 const APP_PAGES = new Map([
   ['/', '/landing.html'],
   ['/index', '/index.html'],
