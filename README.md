@@ -1,5 +1,9 @@
 # Knowledge Wars Online
 
+[Скачать для Windows (.exe)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.0-beta.1/Knowledge-Wars-Windows-v2.0.0.exe) · [Скачать для Android (.apk)](https://github.com/marianna-cell/knowledge-wars-online/releases/download/v2.0.0-beta.1/Knowledge-Wars-Android-v2.0.0.apk)
+
+Это предварительная версия. Для дуэлей через интернет нужен развёрнутый сервер.
+
 Учебная игра с картой знаний и дуэлями по приглашению. В игре шесть предметов,
 150 тем, теория и 1500 вопросов. Можно играть без регистрации.
 
