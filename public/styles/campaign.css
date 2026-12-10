@@ -1,0 +1,76 @@
+.campaign {
+  --map-muted: #a7bbb0;
+  --map-border: #365145;
+  --map-surface: #14251e;
+  --map-ground: #101f1a;
+  --map-accent: #c9ef74;
+  --map-accent-text: #172010;
+  --map-enemy: #f2b182;
+  --map-enemy-surface: #33261c;
+}
+
+html[data-theme='light'] .campaign {
+  --map-muted: #4a6656;
+  --map-border: #9ab3a4;
+  --map-surface: #f4fbf1;
+  --map-ground: #e7f2e7;
+  --map-accent: #3e6814;
+  --map-accent-text: #fff;
+  --map-enemy: #854317;
+  --map-enemy-surface: #fbead7;
+}
+
+.campaign-header, .mission { display: flex; justify-content: space-between; align-items: center; gap: .85rem; }
+.campaign-header { margin-bottom: .95rem; }
+.campaign-home { color: var(--map-muted); font-weight: 650; font-size: .79rem; text-decoration: none; }
+.campaign-home:hover { text-decoration: underline; }
+.campaign-header h1 { margin: .2rem 0 0; font-size: clamp(1.7rem, 4.5vw, 2.45rem); line-height: 1.15; letter-spacing: -.055em; }
+.campaign-header p { margin: .25rem 0 0; color: var(--map-muted); font-size: .9rem; }
+.campaign-header > button { border-color: var(--map-border); }
+.mission {
+  margin-bottom: .9rem; padding: clamp(.85rem, 2.8vw, 1.3rem);
+  border: 1px solid var(--map-border); border-left: 3px solid var(--map-accent);
+  border-radius: .9rem; background: var(--map-surface);
+}
+.mission h2 { margin: .16rem 0 0; letter-spacing: -.035em; font-size: clamp(1.28rem, 3.8vw, 1.64rem); line-height: 1.15; }
+.mission p { margin: .32rem 0 0; color: var(--map-muted); font-size: .87rem; }
+.mission .mission-label { margin: 0; color: var(--map-accent); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.mission-controls { display: grid; justify-items: stretch; gap: .45rem; min-width: min(100%, 10rem); }
+.mission-progress { display: grid; gap: .14rem; color: var(--map-muted); font-size: .75rem; }
+.mission-progress progress { display: block; width: 100%; height: .42rem; accent-color: var(--map-accent); }
+.mission .btn-primary, .campaign .cell.next .next-tag {
+  color: var(--map-accent-text); background: var(--map-accent); border-color: var(--map-accent); box-shadow: none;
+}
+.mission .btn-primary:hover { filter: brightness(1.12); }
+.campaign .stats-row { margin-bottom: .8rem; }
+.campaign .stat { border-color: var(--map-border); background: var(--map-surface); }
+.campaign .stat .k { color: var(--map-muted); }
+.campaign-board {
+  padding: clamp(.35rem, 2.1vw, 1.1rem); border: 1px solid var(--map-border); border-radius: 1rem;
+  background: linear-gradient(135deg, var(--map-ground), var(--map-surface));
+}
+.campaign .cell { border-color: var(--map-border); background: var(--map-surface); }
+.campaign .cell.locked { background: var(--map-ground); color: var(--txt-dim); opacity: .73; }
+.campaign .cell.enemy { color: var(--map-enemy); background: var(--map-enemy-surface); border-color: var(--map-enemy); cursor: pointer; }
+.campaign .cell.enemy .meta, .campaign .cell.enemy .owner { color: var(--map-enemy); }
+.campaign .cell.start, .campaign .cell.mine, .campaign .cell.next { border-color: var(--map-accent); box-shadow: none; }
+.campaign .cell.mine, .campaign .cell.next { background: color-mix(in srgb, var(--map-accent) 12%, var(--map-surface)); }
+.campaign .cell.next .meta, .campaign .cell.mine .meta { color: var(--map-accent); }
+.campaign .cell:focus-visible { outline-color: var(--map-accent); }
+.campaign .map-legend i.start, .campaign .map-legend i.mine { border-color: var(--map-accent); box-shadow: none; background: var(--map-ground); }
+.campaign .map-legend i.enemy { border-color: var(--map-enemy); background: var(--map-enemy-surface); opacity: 1; }
+.campaign .map-legend i.locked { background: var(--map-ground); }
+.result.win .score { color: #a9e769; }
+html[data-theme='light'] .result.win .score { color: #3e6814; }
+
+@media (max-width: 720px) {
+  .campaign-header > button { display: none; }
+}
+@media (max-width: 550px) {
+  .mission { align-items: stretch; flex-direction: column; }
+  .mission-controls { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .mission-progress:only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 350px) {
+  .mission-controls { grid-template-columns: 1fr; }
+}
