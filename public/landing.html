@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knowledge Wars — игра на знания</title>
+  <meta name="description" content="Захватывай клетки на карте или сыграй онлайн с другом. Математика, русский, физика, английский, ЕГЭ и Python.">
+  <meta name="theme-color" content="#090e1b">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/landing.css">
+  <link rel="stylesheet" href="/styles/install.css">
+  <script type="module" src="/scripts/install.js"></script>
+  <script type="module" src="/scripts/landing.js"></script>
+</head>
+<body>
+  <header class="front-header frame">
+    <a class="brand" href="/landing.html"><img src="/icon.svg" alt="" width="34" height="34"><span>Knowledge <strong>Wars</strong></span></a>
+    <nav aria-label="Навигация">
+      <a href="#how">Как играть</a>
+      <a href="/index.html" id="account-link">Войти</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero frame" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Игра на знания</p>
+        <h1 id="hero-title">Захвати карту.<br> <em>Брось вызов.</em></h1>
+        <p class="hero-description">Решай задачи и открывай новые клетки. Или позови друга: получите одинаковые вопросы и узнайте, кто наберёт больше баллов.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="solo-link" href="/index.html?guest=1">Играть одному <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/index.html?online=1">Играть с другом</a>
+        </div>
+        <p class="hero-note">Можно начать без регистрации.</p>
+      </div>
+      <div class="demo" aria-label="Пример задания">
+        <div class="demo-top"><span>Карта знаний</span><span class="demo-tag">Математика</span></div>
+        <div class="demo-board" aria-hidden="true">
+          <span>%</span><span>x</span><span>π</span><span>≥</span><span>ƒ</span>
+          <span>log</span><span class="won">✓</span><span class="won">✓</span><span>dx</span><span>∫</span>
+          <span>△</span><span class="won">✓</span><span class="focus-cell">3D</span><span class="next-cell">→</span><span>C</span>
+          <span>P</span><span>σ</span><span>∑</span><span>|x|</span><span>≈</span>
+        </div>
+        <div class="practice">
+          <div><p>Попробуй один вопрос</p><h2>Каков объём куба с ребром 3?</h2></div>
+          <div class="practice-options" role="group" aria-label="Варианты ответа">
+            <button type="button" aria-pressed="false" data-answer="9">9</button>
+            <button type="button" aria-pressed="false" data-answer="18">18</button>
+            <button type="button" aria-pressed="false" data-answer="27">27</button>
+          </div>
+          <p class="demo-feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="guide frame" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Как играть</h2>
+      <div class="modes">
+        <article>
+          <h3>Один игрок</h3>
+          <p>Открой клетку, прочитай урок и реши 10 задач. Восемь верных ответов захватывают клетку и открывают соседние темы.</p>
+          <a href="/index.html?guest=1">Открыть карту <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3>Дуэль с другом</h3>
+          <p>Создай комнату и отправь другу ссылку или код. Каждый отвечает со своего устройства. Побеждает тот, у кого больше верных ответов.</p>
+          <a href="/index.html?online=1">Перейти к дуэлям <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <h2 class="subject-heading">Выбери предмет для первой игры</h2>
+      <ul class="subjects" aria-label="Предметы">
+        <li><a href="/index.html?guest=1&amp;subject=math">Математика</a></li>
+        <li><a href="/index.html?guest=1&amp;subject=russian">Русский язык</a></li>
+        <li><a href="/index.html?guest=1&amp;subject=physics">Физика</a></li>
+        <li><a href="/index.html?guest=1&amp;subject=english">Английский</a></li>
+        <li><a href="/index.html?guest=1&amp;subject=ege_math">ЕГЭ математика</a></li>
+        <li><a href="/index.html?guest=1&amp;subject=python">Python</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="frame front-footer">
+    <span>Knowledge Wars</span>
+    <button class="btn btn-outline" type="button" data-install>Установить приложение</button>
+  </footer>
+</body>
+</html>
