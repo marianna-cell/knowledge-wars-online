@@ -6,6 +6,7 @@ import { getItem, setItem } from './storage.js';
 const SESSION_KEY = 'kw:online-room:v1';
 const CODE = /^[A-HJ-NP-Z2-9]{8}$/u;
 const nativeApp = document.querySelector('meta[name="kw-native"]')?.content === 'yes';
+const configuredServer = document.querySelector('meta[name="kw-online-server"]')?.content;
 const SERVER_KEY = 'kw:online-server';
 
 function serverFrom(input) {
@@ -19,7 +20,7 @@ function serverFrom(input) {
 }
 
 function onlineOrigin() {
-  return nativeApp ? serverFrom(getItem(SERVER_KEY)) : location.origin;
+  return nativeApp ? serverFrom(getItem(SERVER_KEY)) || serverFrom(configuredServer) : location.origin;
 }
 
 function session(value) {
@@ -183,8 +184,13 @@ export function OnlineView({ go, invite = '' }) {
       }
       function chooseServer(link) {
         if (!server) return;
-        const address = serverFrom(link || server.value.trim());
-        if (!address) { server.focus(); throw new Error('Введи HTTPS-адрес сервера игры или вставь ссылку-приглашение.'); }
+        const address = serverFrom(link || server.value.trim() || configuredServer);
+        if (!address) {
+          const settings = server.closest('details');
+          if (settings) settings.open = true;
+          server.focus();
+          throw new Error('Введи HTTPS-адрес сервера игры или вставь ссылку-приглашение.');
+        }
         server.value = address;
         setItem(SERVER_KEY, address);
       }
@@ -214,9 +220,10 @@ export function OnlineView({ go, invite = '' }) {
       el('label', { for: 'online-code' }, nativeApp ? 'Код или ссылка' : 'Код комнаты'), code, join);
       panel.replaceChildren(
         el('div', { class: 'online-name' }, el('label', { for: 'online-name' }, 'Твоё имя'), name),
-        ...(server ? [el('div', { class: 'online-server' },
+        ...(server ? [el('details', { class: 'online-server', open: !onlineOrigin() },
+          el('summary', {}, 'Настройки сервера'),
           el('label', { for: 'online-server' }, 'Сервер онлайн-игры'), server,
-          el('p', { class: 'muted small' }, 'Укажи адрес развёрнутого сервера. Если друг прислал полную ссылку, адрес подставится сам.'),
+          el('p', { class: 'muted small' }, 'Если друг прислал полную ссылку, адрес подставится сам.'),
         )] : []),
         el('div', { class: 'online-choices' }, ...(CODE.test(invite) ? [connect, make] : [make, connect])),
         el('button', { type: 'button', class: 'btn btn-ghost', onclick: () => go({ view: 'duel' }) }, 'Играть на одном устройстве'),
